@@ -1,0 +1,41 @@
+/* ChatCheck design system: tokens + base components shared by the chatbot and the dashboard. */
+:root {
+  color-scheme: light;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 12px; --radius-sm: 8px;
+  --bg: #f5f6fa; --surface: #fff; --surface-2: #f0f2f8; --border: #e3e6ef;
+  --text: #151a28; --muted: #5d667c;
+  --accent: #4c63e6; --accent-2: #7a5af0; --accent-ink: #fff; --accent-soft: #e9edff;
+  --ok: #0f7f5a; --ok-soft: #e0f4ec; --bad: #c62f3b; --bad-soft: #fce8ea; --warn: #9a6200; --warn-soft: #fcf1d9;
+  --shadow: 0 1px 2px rgba(16,24,40,.06), 0 4px 16px rgba(16,24,40,.06);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0e18; --surface: #111726; --surface-2: #171f33; --border: #222b42;
+  --text: #e6e9f2; --muted: #8c96af;
+  --accent: #7384ff; --accent-2: #9b7bff; --accent-soft: #1c2547;
+  --ok: #47c28a; --ok-soft: #10302a; --bad: #f2767e; --bad-soft: #35171c; --warn: #e3b05a; --warn-soft: #33270f;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.25);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+a { color: var(--accent); }
+code, pre { font-family: var(--mono); font-size: 12.5px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; font: inherit; font-weight: 500;
+  color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; text-decoration: none;
+  transition: background .15s, border-color .15s, transform .05s; }
+.btn:hover { background: var(--surface-2); border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn.primary { color: var(--accent-ink); background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; }
+.btn.primary:hover { filter: brightness(1.07); }
+.btn.sm { padding: 4px 10px; font-size: 12.5px; }
+.btn.ghost { background: transparent; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

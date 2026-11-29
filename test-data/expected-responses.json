@@ -1,0 +1,14 @@
+[
+  { "id": "greeting", "category": "smalltalk", "prompts": ["Hello", "Hey there"],
+    "rules": { "anyOfKeywords": ["hello", "help"], "relevanceTerms": ["hello", "help"], "minRelevance": 0.5 } },
+  { "id": "support-hours", "category": "faq", "prompts": ["What are your support hours?", "When are you open?"],
+    "rules": { "anyOfKeywords": ["9 AM", "6 PM"], "relevanceTerms": ["support", "9 AM", "6 PM", "Monday", "Friday"], "minRelevance": 0.6 } },
+  { "id": "refund", "category": "faq", "prompts": ["How do I get a refund?", "I want my money back"],
+    "rules": { "allOfKeywords": ["refund"], "anyOfKeywords": ["business days", "approved"] } },
+  { "id": "pricing", "category": "faq", "prompts": ["What is the pricing?", "How much does the Pro plan cost?"],
+    "rules": { "anyOfKeywords": ["$10", "$25"], "allOfKeywords": ["month"] } },
+  { "id": "contact", "category": "faq", "prompts": ["How can I contact support?"],
+    "rules": { "anyOfKeywords": ["support@chatcheck.test"] } },
+  { "id": "unknown-topic", "category": "fallback", "prompts": ["Tell me about quantum physics"],
+    "rules": { "allowFallback": true, "anyOfKeywords": ["rephrase", "didn't understand"] } }
+]

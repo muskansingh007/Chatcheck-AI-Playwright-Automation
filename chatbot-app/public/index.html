@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatCheck Bot</title>
+  <script>
+    // Apply the saved theme before first paint (falls back to the OS preference).
+    (() => {
+      const t = localStorage.getItem('cc-theme');
+      document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t
+        : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (new URLSearchParams(location.search).has('embedded')) document.documentElement.dataset.embedded = '';
+    })();
+  </script>
+  <link rel="stylesheet" href="/dashboard/css/base.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="side" id="side" aria-label="Conversations">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">C</span>
+        <div><strong>ChatCheck</strong><small>AI Quality Engineering Platform</small></div>
+      </div>
+      <button id="new-btn" class="btn primary" type="button">New conversation</button>
+      <ul id="chat-list" class="chat-list"></ul>
+      <p class="side-note">Conversations are stored in this browser only.</p>
+      <a class="btn ghost" id="dash-link" href="/dashboard/">Open dashboard</a>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main class="main">
+      <header class="top">
+        <button id="menu-btn" class="btn sm menu" type="button" aria-label="Open conversation list">Menu</button>
+        <h1 id="chat-title">New conversation</h1>
+        <div class="actions">
+          <button id="rename-btn" class="btn sm" type="button">Rename</button>
+          <button id="theme-btn" class="btn sm" type="button" aria-pressed="false">Dark mode</button>
+          <button id="clear-btn" class="btn sm" type="button">Clear chat</button>
+        </div>
+      </header>
+
+      <section class="stage" id="stage">
+        <div id="empty-state" data-testid="empty-state">
+          <span class="logo big" aria-hidden="true">C</span>
+          <h2>How can I help?</h2>
+          <p>Ask me about pricing, refunds or support hours.</p>
+          <div class="prompts" id="prompts"></div>
+        </div>
+        <ul id="messages" role="log" aria-live="polite" aria-label="Conversation"></ul>
+      </section>
+
+      <p id="typing" data-testid="typing-indicator" hidden><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> Bot is typing…</p>
+      <p id="error" role="alert" hidden></p>
+      <form id="chat-form" autocomplete="off">
+        <label for="message-input" class="sr-only">Message</label>
+        <input id="message-input" type="text" placeholder="Type your message…">
+        <button type="submit" class="btn primary">Send</button>
+      </form>
+    </main>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>

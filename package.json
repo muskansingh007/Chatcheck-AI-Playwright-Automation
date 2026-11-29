@@ -1,0 +1,33 @@
+{
+  "name": "chatcheck",
+  "version": "1.1.0",
+  "description": "ChatCheck - AI chatbot testing framework built with Playwright and TypeScript",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node chatbot-app/server.js",
+    "dev": "node --watch chatbot-app/server.js",
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:api": "playwright test --project=api",
+    "test:security": "playwright test --grep @security",
+    "test:chromium": "playwright test --project=chromium",
+    "test:headed": "playwright test --project=chromium --headed",
+    "test:ui-mode": "playwright test --ui",
+    "test:debug": "playwright test --project=chromium --debug",
+    "test:repeat": "playwright test --project=chromium tests/response-validation --repeat-each=5",
+    "screenshots": "node scripts/screenshots.mjs",
+    "codegen": "playwright codegen http://localhost:3000",
+    "report": "playwright show-report reports/html",
+    "typecheck": "tsc --noEmit",
+    "install:browsers": "playwright install --with-deps"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.10",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
+  }
+}

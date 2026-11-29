@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatCheck | AI Quality Engineering Platform</title>
+  <script>
+    (() => {
+      const t = localStorage.getItem('cc-theme');
+      document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t
+        : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="/dashboard/css/base.css">
+  <link rel="stylesheet" href="/dashboard/css/app.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="nav" id="nav" aria-label="Primary">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">C</span>
+        <div class="brand-text"><strong>ChatCheck</strong><small>AI Quality Engineering Platform</small></div>
+      </div>
+      <nav id="nav-links"></nav>
+      <button id="collapse-btn" class="btn sm ghost collapse" type="button" aria-label="Collapse sidebar" aria-pressed="false">Collapse</button>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+    <div class="content">
+      <header class="topbar">
+        <button id="menu-btn" class="btn sm menu" type="button" aria-label="Open navigation">Menu</button>
+        <div class="page-head"><h1 id="page-title">Overview</h1><p id="page-sub"></p></div>
+        <div class="tools">
+          <span id="run-chip" class="chip">Loading…</span>
+          <button id="refresh-btn" class="btn sm" type="button">Refresh</button>
+          <button id="theme-btn" class="btn sm" type="button" aria-pressed="false">Dark mode</button>
+        </div>
+      </header>
+      <main id="view" tabindex="-1" aria-live="polite"></main>
+    </div>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+  <dialog id="modal"><div class="modal-h"><h2 id="modal-title"></h2><button class="btn sm" id="modal-close" type="button">Close</button></div><div id="modal-body"></div></dialog>
+  <script type="module" src="/dashboard/js/app.js"></script>
+</body>
+</html>
